@@ -768,10 +768,31 @@ section#experience {
 }
 .tl li:hover h3 { transform: translateX(6px); }
 .tl p { margin: 0; color: var(--mut); font-size: 14px; line-height: 1.5; }
+.tl-actions { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tl-cert-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font: 500 9.5px/1.2 var(--fm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.16s, background-color 0.16s, color 0.16s;
+}
+.tl-cert-btn:hover {
+  border-color: var(--ac);
+  background: var(--ac);
+  color: var(--bg);
+}
 @media (max-width: 960px) {
   .tl-head-cols { display: none; }
   .tl li { grid-template-columns: 44px 1fr; gap: 8px 14px; }
-  .tl .meta, .tl h3, .tl p { grid-column: 2; }
+  .tl .meta, .tl h3, .tl p, .tl .tl-desc { grid-column: 2; }
   .tl .meta { flex-direction: row; align-items: center; }
 }
 
@@ -2260,7 +2281,7 @@ body.wild-mood .av-pill:hover { background: #34D399; color: #090B0E; }
   #archive, #wild, #pipRail, #avRoot, #wildLoupe, #toast, dialog,
   .filters, .work-ruler-bar, .card-media, .spectro-ruler-strip, .card button.det,
   .card-count, .plate-ghost, .btn, #cta, .hero-meta-bar, .spec-blueprint, .tl-head-cols,
-  .chapter-kicker, .spec-desc, footer .row { display: none !important; }
+  .chapter-kicker, .spec-desc, .tl-actions, .chip-metric, footer .row { display: none !important; }
   section, #skills, #education, section#experience { padding: 7px 0 0 !important; scroll-margin-top: 0; }
   .wrap { padding-inline: 0 !important; }
   .hero-zone { min-height: 0 !important; }
@@ -2289,14 +2310,14 @@ body.wild-mood .av-pill:hover { background: #34D399; color: #090B0E; }
   .work-viewport { overflow: visible !important; padding: 2px 0 !important; }
   .grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; padding-inline: 0 !important; transform: none !important; }
   .card { flex: none !important; max-height: none !important; break-inside: avoid; border-top-width: 1.5px !important; }
-  .plate-head { padding: 4px 6px !important; }
-  .plate-num { font-size: 11px !important; }
-  .plate-cat { font-size: 7px !important; }
-  .plate-title { white-space: normal !important; font-size: 10px !important; }
-  .card-body { padding: 4px 6px !important; gap: 3px !important; }
-  .card p { -webkit-line-clamp: unset !important; font-size: 8.5px !important; line-height: 1.28 !important; }
-  .chips { gap: 3px !important; }
-  .chip { font-size: 7.5px !important; padding: 1.5px 4px !important; }
+  .plate-head { padding: 3px 5px !important; }
+  .plate-num { font-size: 10px !important; }
+  .plate-cat { font-size: 6.5px !important; }
+  .plate-title { white-space: normal !important; font-size: 9.2px !important; }
+  .card-body { padding: 3px 5px !important; gap: 2px !important; }
+  .card p { -webkit-line-clamp: 2 !important; font-size: 8px !important; line-height: 1.24 !important; }
+  .chips { gap: 2px !important; }
+  .chip { font-size: 7px !important; padding: 1px 3.5px !important; }
   .card-foot { display: none !important; }
   .work-acc-wrap { padding: 6px 0 0 !important; }
   .acc-btn { padding: 5px 8px !important; font-size: 10.5px !important; }
@@ -2709,7 +2730,7 @@ const CV_DATA = {
   /* Optional profile links (leave "" until ready; empty entries stay hidden in UI): */
   links: {
     github: "",
-    rosalind: "",
+    rosalind: "https://rosalind.info/users/satyamgupta13@/",
     linkedin: "",
     email: ""
   },
@@ -2727,7 +2748,13 @@ const CV_DATA = {
     chimeraTetramer: "assets/photo_5_2026-12-18_19-12-10.webp",
     labNotes: "assets/photo_7_2026-12-18_19-12-10.webp",
     wetLabBench: "assets/photo_8_2026-12-18_19-12-10.webp",
-    spectroDashboard: "assets/spectro-prototype/photo_10_2026-12-19_00-07-46.webp"
+    spectroDashboard: "assets/spectro-prototype/photo_10_2026-12-19_00-07-46.webp",
+    rosalindProfile: "assets/data/rosalind-profile.webp",
+    rosalindRank: "assets/data/rosalind-rank-211.webp",
+    vitaegenCert: "assets/data/vitaegen-internship-certificate.webp",
+    oncoReport: "assets/data/oncostager-v6-clinical-report.webp",
+    tcgaEgfr: "assets/data/tcga-hnscc-egfr-mutations.webp",
+    tcgaNotch1: "assets/data/tcga-hnscc-notch1-mutations.webp"
   },
 
   highlights: [
@@ -2757,26 +2784,68 @@ const CV_DATA = {
      chips:["Ollama","Qwen2.5 7B","ChromaDB"], objective:"Make Cordyceps research literature searchable and easier to synthesise for R&D.",
      approach:"A multi-agent pipeline running locally, with documents stored in a ChromaDB vector database.", tools:"Ollama, Qwen2.5 7B, ChromaDB", status:"Built and in use for Cordyceps R&D.",
      metrics:"", repoUrl:"", manuscriptStatus:""},
-    {cat:"Bioinformatics & AI", domain:"bioinfo", theme:"pubmed", imgKey:"pythonPipeline", title:"PubMed literature miner", summary:"Python tool that pulls and organises PubMed literature.",
-     chips:["Python","NCBI E-utilities","Pandas"], objective:"Automate literature collection for biological topics.",
-     approach:"Queries PubMed through NCBI E-utilities and structures the results with Pandas.", tools:"Python, NCBI E-utilities, Pandas, Matplotlib", status:"Built.",
-     metrics:"", repoUrl:"", manuscriptStatus:""},
-    {cat:"Bioinformatics & AI", domain:"bioinfo", theme:"tp53", imgKey:"tp53Chart", title:"TP53 and NOTCH1 in HNSCC", summary:"cBioPortal API script analysing mutations in head and neck squamous cell carcinoma.",
-     chips:["Python","cBioPortal API","TP53","NOTCH1"], objective:"Examine TP53 and NOTCH1 mutation patterns in HNSCC.",
-     approach:"Python script retrieving and analysing mutation data through the cBioPortal API.", tools:"Python, cBioPortal API, Pandas, Matplotlib", status:"Built.",
-     metrics:"", repoUrl:"", manuscriptStatus:""},
-    {cat:"Bioinformatics & AI", domain:"bioinfo", theme:"onco", imgKey:"oncoStager", title:"OncoStager", summary:"Cancer gene mutation visualisation tool.",
-     chips:["Python","Visualisation"], objective:"Visualise cancer gene mutations clearly.",
-     approach:"Python-based visualisation of cancer gene mutation data.", tools:"Python, Pandas, Matplotlib", status:"Built.",
-     metrics:"", repoUrl:"", manuscriptStatus:""},
+    {cat:"Bioinformatics & AI", domain:"bioinfo", theme:"pubmed", imgKey:"pythonPipeline", title:"PubMed literature miner",
+     summary:"Automated two-phase Python & NCBI E-utilities miner ingesting XML abstracts, PMC full texts, and CSV/JSON research digests.",
+     chips:["Python","NCBI E-utilities","XML Parsing","Pandas"],
+     objective:"Automate structured multi-query PubMed and PMC retrieval via official NCBI E-utilities APIs without brittle HTML scraping.",
+     approach:"Two-phase pipeline built with Requests and xml.etree.ElementTree: ESearch queries resolve relevant PMIDs, followed by EFetch XML retrieval to parse publication titles, structured abstracts, authors, journal dates, keywords, and PMC full-text XML into structured CSV/JSON outputs with rate-limiting and retry resilience.",
+     tools:"Python, Requests, NCBI E-utilities (ESearch / EFetch), xml.etree.ElementTree, Pandas",
+     status:"Built — Automated PubMed/PMC research miner & structured CSV/JSON exporter.",
+     cardMetric:"Dual ESearch/EFetch XML",
+     metrics:"Dual ESearch/EFetch XML Parser · Automated Title, Abstract, PMID/PMCID, Authors & Journal Metadata Extraction",
+     repoUrl:"", manuscriptStatus:""},
+    {cat:"Bioinformatics & AI", domain:"bioinfo", theme:"tp53", imgKey:"tp53Chart",
+     gallery:[
+       {imgKey:"tp53Chart", label:"TP53 Mutation Types in HNSCC (TCGA)"},
+       {imgKey:"tcgaNotch1", label:"NOTCH1 Mutation Distribution (TCGA HNSCC)"},
+       {imgKey:"tcgaEgfr", label:"EGFR Mutation Types (TCGA HNSCC)"},
+       {imgKey:"pythonPipeline", label:"cBioPortal API Python Pipeline & CSV"}
+     ],
+     title:"TP53, NOTCH1 and EGFR in HNSCC",
+     summary:"cBioPortal API pipeline profiling somatic mutation classes across TP53 (446 records), NOTCH1, and EGFR in TCGA HNSCC.",
+     chips:["Python","cBioPortal API","TP53","NOTCH1","EGFR"],
+     objective:"Examine somatic variant class distributions (missense, nonsense, frameshift, and splice-site alterations) across TP53, NOTCH1, and EGFR in Head and Neck Squamous Cell Carcinoma.",
+     approach:"Python pipeline querying TCGA HNSCC cohorts via the cBioPortal REST API, exporting structured tabular CSV outputs (446 TP53 records verified) and generating per-gene mutation-type frequency plots using Pandas and Matplotlib.",
+     tools:"Python, cBioPortal API, Pandas, Matplotlib",
+     status:"Built — Complete multi-gene HNSCC TCGA mutation distribution profiling.",
+     cardMetric:"446 TP53 · 60 NOTCH1 · EGFR",
+     metrics:"TP53: 446 CSV records · NOTCH1: 60 Missense, ~19 Nonsense, ~13 Frame_Shift_Del, 5 Frame_Shift_Ins, 3 Splice_Site, 1 In_Frame_Del · EGFR: ~17 Missense, 1 Frame_Shift_Del, 1 Nonsense",
+     repoUrl:"", manuscriptStatus:""},
+    {cat:"Bioinformatics & AI", domain:"bioinfo", theme:"onco", date:"2026", subTag:"Clinical Oncology & XAI", imgKey:"oncoReport",
+     gallery:[
+       {imgKey:"oncoReport", label:"OncoStager V6.0 Clinical Report & Safety Gate"},
+       {imgKey:"oncoStager", label:"Engine Core (Molecular & Genomic Profile)"}
+     ],
+     title:"OncoStager V6.0",
+     summary:"Multi-modal oncology TNM staging, renal/cardiac safety-gated chemo dosing, XGBoost/Weibull survival modeling & XAI engine.",
+     chips:["Python","XGBoost","Scikit-learn","TCGA","PySide6"],
+     objective:"Unify deterministic AJCC 8th-edition TNM staging, physiological chemotherapy dosing safety gates, TCGA Pan-Cancer ML survival/response prediction, and explainable reporting into an offline-capable computational research suite.",
+     approach:"Modular Python pipeline integrating TNM + biomarker staging (e.g., TNBC ER-/PR-/HER2-), Mosteller BSA, Cockcroft-Gault CrCl renal clearance, Calvert carboplatin AUC, and LVEF cardiac halt thresholds alongside XGBoost Survival, calibrated SMOTE Logistic Regression Response models, Weibull 1/3/5-year survival curves, SHAP-style feature attributions, and JSON/CSV/HTML audit exports across PySide6 GUI and CLI interfaces.",
+     tools:"Python, XGBoost, Scikit-learn, Pandas, SciPy (Weibull), PySide6, SHAP-style XAI, cBioPortal TCGA Pan-Cancer",
+     status:"V6.0 Final Thesis Complete — Retrospective Computational Research Prototype.",
+     calibrationNote:"Retrospective research prototype validated on public TCGA and synthetic scenarios; not an approved clinical diagnostic medical device.",
+     cardMetric:"0.8712 F1 · 94.57% Recall",
+     metrics:"Survival (XGBoost, TCGA): 0.8712 F1, 94.57% Recall · Treatment Response (Calibrated SMOTE Logistic Regression): 62.5% Recall, 0.5825 F1, ~0.70 ROC-AUC · 6/6 Clinical Scenarios & 8/8 Integration Tests Passed · Demo Output: LVEF 48.0% < 50% cardiac abort, Weibull Y1 86.9% / Y3 52.1% / Y5 26.4%",
+     repoUrl:"", manuscriptStatus:""},
     {cat:"Bioinformatics & AI", domain:"bioinfo", theme:"structural", imgKey:"chimeraTetramer", hasMol:true, title:"Structural biology visualisation", summary:"Protein structure visualisation with PyMOL and Chimera.",
      chips:["PyMOL","Chimera"], objective:"Inspect and present molecular structures.",
      approach:"Structure visualisation using PyMOL and Chimera.", tools:"PyMOL, Chimera", status:"Ongoing skill.",
      metrics:"", repoUrl:"", manuscriptStatus:""},
-    {cat:"Bioinformatics & AI", domain:"bioinfo", theme:"rosalind", imgKey:"molstar1tqn", title:"Rosalind, All India Rank 211", summary:"Global bioinformatics problem-solving platform.",
-     chips:["Algorithms","Genomics","Python"], objective:"Build computational biology problem-solving depth.",
-     approach:"Solving bioinformatics and computational biology problems on Rosalind.", tools:"Python", status:"All India Rank 211.",
-     metrics:"", repoUrl:"", manuscriptStatus:""},
+    {cat:"Bioinformatics & AI", domain:"bioinfo", theme:"rosalind", imgKey:"rosalindProfile",
+     gallery:[
+       {imgKey:"rosalindProfile", label:"Rosalind Profile (satyamgupta13@ · Level 2⁴ · 21 Solved)"},
+       {imgKey:"rosalindRank", label:"Rosalind India Leaderboard (Rank 211)"},
+       {imgKey:"molstar1tqn", label:"Cytochrome P450 3A4 Structural Context (PDB: 1TQN)"}
+     ],
+     title:"Rosalind, All India Rank 211",
+     summary:"All India Rank 211 on Rosalind (21 verified problems solved, Level 2⁴) in bioinformatics algorithms and Python genomics.",
+     chips:["Algorithms","Genomics","Python"], objective:"Build computational biology problem-solving depth across sequence, graph, and probability problems.",
+     approach:"Solving algorithmic bioinformatics problems in Python on Rosalind (handle: satyamgupta13@).",
+     tools:"Python", status:"All India Rank 211 · Level 2⁴ (21 problems solved).",
+     cardMetric:"AIR 211 · 21 Solved",
+     metrics:"All India Rank 211 · Level 2⁴ · 21 Solved Problems (Score 0.07) · Verified Profile: satyamgupta13@",
+     proofUrl:"https://rosalind.info/users/satyamgupta13@/", proofLabel:"Verify Rosalind Profile (satyamgupta13@)",
+     repoUrl:"", manuscriptStatus:""},
     {cat:"Research & Wet-Lab", domain:"wetlab", theme:"spectro", date:"July 2026", subTag:"Bio-Instrumentation", imgKey:"spectroDashboard", hasSim:true,
      gallery:[
        {src:"assets/spectro-prototype/photo_10_2026-12-19_00-07-46.webp", label:"Live Dashboard & Rig"},
@@ -2802,10 +2871,21 @@ const CV_DATA = {
      status:"Working Prototype (Proof-of-Concept) — July 2026.",
      hardwareParts:"", cultureTested:"", calibrationNote:"",
      metrics:"", repoUrl:"", manuscriptStatus:""},
-    {cat:"Research & Wet-Lab", domain:"wetlab", theme:"oyster", imgKey:"wetLabBench", title:"Oyster mushroom cultivation", summary:"3-month wet-lab internship at Vitaegen Biotech Pvt. Ltd.",
-     chips:["Sterile technique","Cultivation"], objective:"Gain practical cultivation and sterile microbiology experience.",
-     approach:"Sterile microbiological techniques and mushroom cultivation protocols; also biological data analysis. Sunderpur, Varanasi.", tools:"Sterile technique, cultivation protocols", status:"Completed, 2026.",
-     metrics:"", repoUrl:"", manuscriptStatus:""},
+    {cat:"Research & Wet-Lab", domain:"wetlab", theme:"oyster", date:"Jun – Sep 2026", subTag:"Certified Internship", imgKey:"wetLabBench",
+     gallery:[
+       {imgKey:"wetLabBench", label:"Sterile Wet-Lab Bench & Sample Prep"},
+       {imgKey:"vitaegenCert", label:"Official Internship Certificate (Ref. VGB/2026-PR-105)"}
+     ],
+     title:"Oyster mushroom cultivation & wet-lab training",
+     summary:"3-month certified internship at VitaeGen Biotech (Ref. VGB/2026-PR-105): mushroom cultivation, 16S rRNA PCR, chitosan & bioinformatics.",
+     chips:["16S rRNA PCR","Chitosan Extraction","Cultivation","Bioinformatics"],
+     objective:"Gain end-to-end wet-lab cultivation, molecular diagnostics, biomaterial extraction, and bioinformatics training.",
+     approach:"Completed 3-month Research & Training Internship (06 June 2026 – 05 September 2026) at VitaeGen Biotech Pvt. Ltd. covering Agaricus bisporus & Pleurotus (oyster) mushroom cultivation, 16S rRNA PCR, agarose gel electrophoresis, antimicrobial susceptibility testing, bio-enzyme production, mushroom chitosan extraction, and Python/R biological data analysis.",
+     tools:"Sterile microbiology, 16S rRNA PCR, agarose gel electrophoresis, mushroom cultivation, chitosan extraction, bio-enzyme formulation, Python/R",
+     status:"Completed & Certified (07 September 2026 · Ref. VGB/2026-PR-105).",
+     cardMetric:"Ref. VGB/2026-PR-105",
+     metrics:"Duration: 06 Jun 2026 – 05 Sep 2026 (3 Months) · Verified Ref. VGB/2026-PR-105 · 7 Core Laboratory & Bioinformatics Modules",
+     repoUrl:"", manuscriptStatus:""},
     {cat:"Research & Wet-Lab", domain:"wetlab", theme:"cordyceps", imgKey:"labNotes", title:"Cordyceps militaris workshop", summary:"5-day practical training at RD Lab.",
      chips:["Tissue culture","Spawn media"], objective:"Learn controlled cultivation of Cordyceps militaris.",
      approach:"Fungal tissue culture, spawn media preparation and controlled-environment cultivation.", tools:"Tissue culture, spawn media", status:"Completed, 2026.",
@@ -2840,10 +2920,10 @@ const CV_DATA = {
     {date:"Present", domain:"Research", domKey:"wetlab", title:"Lead Researcher, Mycology & Anticancer Compounds", text:"Research on medicinal fungi and anticancer compounds."},
     {date:"Dec 2026", domain:"Outreach", domKey:"teaching", title:"Guest Science Workshop Facilitator, Nav Rachna School", text:"Interactive session for 20+ students on practical biotechnology, microgreens and scientific thinking."},
     {date:"Until Jun 2026", domain:"Teaching", domKey:"teaching", title:"Science & Biology Home Tutor, Varanasi", text:"Mentored 10+ students in Biology and General Science."},
-    {date:"2026", domain:"Research", domKey:"wetlab", title:"Wet-Lab & Computational Biology Trainee, Vitaegen Biotech Pvt. Ltd.", text:"3-month internship: sterile microbiology, mushroom cultivation protocols and biological data analysis."},
+    {date:"Jun – Sep 2026", domain:"Research", domKey:"wetlab", title:"Wet-Lab & Computational Biology Trainee, VitaeGen Biotech Pvt. Ltd.", text:"3-month certified internship (Ref. VGB/2026-PR-105): Agaricus & oyster mushroom cultivation, 16S rRNA PCR, agarose gel electrophoresis, antimicrobial susceptibility, bio-enzyme & chitosan extraction, and bioinformatics.", certKey:"vitaegenCert", certTitle:"VitaeGen Biotech Certificate (Ref. VGB/2026-PR-105)"},
     {date:"2026", domain:"Research", domKey:"wetlab", title:"Cordyceps Cultivation Workshop, RD Lab", text:"5 days of fungal tissue culture, spawn media preparation and controlled-environment cultivation."},
     {date:"Recognition", domain:"Research", domKey:"writing", title:"Young Researcher interview, Central Discovery Centre, BHU", text:"Interviewed for a role on liquid biopsy-based cancer research and biokit development."},
-    {date:"Achievement", domain:"Bioinformatics", domKey:"bioinfo", title:"All India Rank 211, Rosalind", text:"Global bioinformatics and computational biology platform."}
+    {date:"Achievement", domain:"Bioinformatics", domKey:"bioinfo", title:"All India Rank 211, Rosalind", text:"Level 2⁴ computational biology solver in Python (21 verified problems solved, handle satyamgupta13@).", proofUrl:"https://rosalind.info/users/satyamgupta13@/", proofLabel:"VERIFY ROSALIND PROFILE ↗", certKey:"rosalindRank", certTitle:"Rosalind India Leaderboard — Rank 211"}
   ],
 
   teaching: {
@@ -2858,16 +2938,16 @@ const CV_DATA = {
   },
 
   skills: [
-    {group:"Wet-Lab & Mycology", domain:"wetlab", items:["Sterile microbiology","Mushroom cultivation","Fungal tissue culture","Spawn media preparation","Controlled-environment cultivation","Hydroponics","Bio-Instrumentation","Live Sensor Plotting"]},
-    {group:"Bioinformatics & AI", domain:"bioinfo", items:["Python","Pandas","Matplotlib","NCBI E-utilities","cBioPortal API","Database mining","Ollama","ChromaDB"]},
+    {group:"Wet-Lab & Mycology", domain:"wetlab", items:["Sterile microbiology","Mushroom cultivation","16S rRNA PCR","Gel electrophoresis","Chitosan extraction","Antimicrobial susceptibility","Fungal tissue culture","Spawn media preparation","Controlled-environment cultivation","Hydroponics","Bio-Instrumentation","Live Sensor Plotting"]},
+    {group:"Bioinformatics & AI", domain:"bioinfo", items:["Python","Pandas","Matplotlib","XGBoost","Scikit-learn","NCBI E-utilities","cBioPortal API","Database mining","Ollama","ChromaDB"]},
     {group:"Structural & Data Tools", domain:"bioinfo", items:["PyMOL","Chimera","Biological data analysis"]},
     {group:"Pedagogy & Writing", domain:"teaching", items:["Concept visualisation","NCERT-based teaching","Workshop facilitation","Hindi (fluent)","English (fluent)"]}
   ],
 
   archive: [
     {imgKey:"portrait", domain:"writing", tag:"Portrait", pos:"top", title:"Satyam Gupta · Varanasi", caption:"Biotech Researcher, Bioinformatics Builder & Science Educator."},
-    {imgKey:"oncoStager", domain:"bioinfo", tag:"Bioinformatics & AI", title:"OncoStager Engine V3.4 Core", caption:"Oncology staging, dosing & clinical boundary evaluation tool in Python."},
-    {imgKey:"tp53Chart", domain:"bioinfo", tag:"Cancer Genomics", title:"TP53 Mutation Types in HNSCC (TCGA)", caption:"Matplotlib distribution plot generated via Python & cBioPortal API."},
+    {imgKey:"oncoStager", domain:"bioinfo", tag:"Bioinformatics & AI", title:"OncoStager V6.0 Clinical & TNM Engine", caption:"AJCC TNM staging, renal/cardiac safety gates & TCGA Pan-Cancer ML scoring in Python."},
+    {imgKey:"tp53Chart", domain:"bioinfo", tag:"Cancer Genomics", title:"TP53, NOTCH1 & EGFR in HNSCC (TCGA)", caption:"Matplotlib variant distribution generated across 446 TP53, NOTCH1 & EGFR TCGA records via cBioPortal API."},
     {imgKey:"pythonPipeline", domain:"bioinfo", tag:"Pipeline Code", title:"TCGA API Pipeline & CSV Output", caption:"VS Code session extracting 446 TP53 HNSCC mutation records into structured CSV."},
     {imgKey:"molstar1tqn", domain:"bioinfo", tag:"Structural Biology", title:"Cytochrome P450 3A4 (PDB: 1TQN)", caption:"Interactive 3D structural inspection in Mol* Viewer."},
     {imgKey:"chimeraTetramer", domain:"bioinfo", tag:"UCSF Chimera", title:"Tetrameric Protein Assembly", caption:"Publication-style molecular ribbon rendering in UCSF Chimera."},
@@ -2876,7 +2956,7 @@ const CV_DATA = {
   ],
 
   education: {
-    main:{title:"B.Sc. Biotechnology", org:"Mahatma Gandhi University, Sikkim (distance mode, Varanasi)", status:"Pursuing"},
+    main:{title:"B.Sc. Biotechnology", org:"Mahatma Gandhi University, Sikkim (1st Year, distance mode · Varanasi)", status:"Pursuing"},
     school:["Senior Secondary, Class 12 (PCB), CBSE, 2022, 75%","Secondary, Class 10, CBSE, 2020, 75%"],
     languages:["Hindi (Fluent)","English (Fluent)"]
   },
@@ -3112,11 +3192,22 @@ if (kRibbonTrack) {
 
 /* ---------- Experience Specimen Ledger ---------- */
 D.timeline.forEach((t, idx) => {
+  const proofHref = safeUrl(t.proofUrl || "");
+  const actions = (t.certKey || proofHref) ? h("div", { class: "tl-actions" },
+    t.certKey ? h("button", {
+      class: "tl-cert-btn", type: "button",
+      onclick: e => { e.stopPropagation(); openCredentialLightbox(t); }
+    }, `VIEW ${t.proofUrl ? "LEADERBOARD" : "CREDENTIAL"} ⤢`) : false,
+    proofHref ? h("a", {
+      class: "tl-cert-btn", href: proofHref, target: "_blank", rel: "noopener noreferrer",
+      onclick: e => e.stopPropagation()
+    }, t.proofLabel || "VERIFY PROFILE ↗") : false
+  ) : false;
   t.el = h("li", { "data-domain": t.domKey },
     h("span", { class: "tl-idx" }, String(idx + 1).padStart(2, "0")),
     h("div", { class: "meta mono" }, h("span", {}, t.date), h("span", { class: "dom" }, t.domain)),
     h("h3", {}, t.title),
-    h("p", {}, t.text)
+    h("div", { class: "tl-desc" }, h("p", {}, t.text), actions)
   );
   t.el.addEventListener("click", () => flashEl(t.el));
   $("#tl").append(t.el);
@@ -3840,11 +3931,13 @@ function openP(p, initialMode) {
 
   const eyebrow = [p.cat, p.subTag, p.date].filter(Boolean).join(" · ");
   const repoHref = safeUrl(p.repoUrl || "");
+  const proofHref = safeUrl(p.proofUrl || "");
   $("#dm").replaceChildren(
     h("span", { class: "mono" }, eyebrow),
     h("h2", { id: "dt" }, p.title),
     ...rows.flatMap(([a, b]) => [h("h4", {}, a), h("p", {}, b)]),
-    repoHref ? h("div", {}, h("h4", {}, "Repository"), h("p", {}, h("a", { class: "dm-link", href: repoHref, target: "_blank", rel: "noopener noreferrer" }, repoHref))) : false
+    repoHref ? h("div", {}, h("h4", {}, "Repository"), h("p", {}, h("a", { class: "dm-link", href: repoHref, target: "_blank", rel: "noopener noreferrer" }, repoHref))) : false,
+    proofHref ? h("div", {}, h("h4", {}, "Verified profile"), h("p", {}, h("a", { class: "dm-link", href: proofHref, target: "_blank", rel: "noopener noreferrer" }, p.proofLabel || proofHref))) : false
   );
   dlg.showModal();
 }
@@ -3923,7 +4016,7 @@ D.projects.forEach((p, idx) => {
           ? h("span", { class: "chip" }, h("span", { class: "sp-live-dot", "aria-hidden": "true" }), c)
           : h("span", { class: "chip" }, c)
         ),
-        p.metrics ? h("span", { class: "chip" }, p.metrics) : false
+        (p.cardMetric || p.metrics) ? h("span", { class: "chip chip-metric" }, p.cardMetric || p.metrics) : false
       ),
       h("div", { class: "card-foot" },
         h("div", { class: "card-foot-acts" },
@@ -4093,12 +4186,18 @@ $("#acc").append(h("div", { class: "acc-box", "data-domain": "teaching" }, accBt
 
 /* ---------- 2x2 Technical Matrix & Academic Dossier ---------- */
 const SKILL_ALIASES = {
-  "sterile microbiology": ["sterile", "microbiological"],
+  "sterile microbiology": ["sterile", "microbiological", "16s rrna"],
   "mushroom cultivation": ["cultivation", "mushroom"],
+  "16s rrna pcr": ["16s rrna", "vitaegen"],
+  "gel electrophoresis": ["electrophoresis", "vitaegen"],
+  "chitosan extraction": ["chitosan", "vitaegen"],
+  "antimicrobial susceptibility": ["antimicrobial", "vitaegen"],
   "fungal tissue culture": ["tissue culture"],
   "spawn media preparation": ["spawn media"],
   "controlled-environment cultivation": ["controlled-environment"],
   "live sensor plotting": ["live telemetry", "live od600", "od600", "plotting", "logging"],
+  "xgboost": ["xgboost", "oncostager"],
+  "scikit-learn": ["scikit-learn", "oncostager"],
   "biological data analysis": ["biological data"],
   "concept visualisation": ["diagram", "visualis"],
   "ncert-based teaching": ["ncert"],
@@ -4159,11 +4258,30 @@ $("#edu").append(
 /* ---------- 35mm Archive Contact Sheet + Lightbox ---------- */
 const lbDlg = $("#lbDlg"), lbImg = $("#lbImg"), lbDom = $("#lbDom"), lbTitle = $("#lbTitle");
 const lbCap = $("#lbCap"), lbMetaPills = $("#lbMetaPills"), lbCount = $("#lbCount"), lbStrip = $("#lbStrip"), lbStage = $("#lbStage");
-let lbIdx = 0, lbMode = "archive", lbTouchX = 0, lbProjectData = { slides: [], project: null };
+let lbIdx = 0, lbMode = "archive", lbTouchX = 0, lbProjectData = { slides: [], project: null }, lbCredItem = null;
 
+function openCredentialLightbox(t) {
+  if (!t || !t.certKey) return;
+  lbCredItem = t;
+  showLightbox(0, "credential");
+}
 function openProjectLightbox(slides, idx, project) { lbProjectData = { slides, project }; showLightbox(idx, "project"); }
 function showLightbox(idx, mode = "archive") {
   hideLoupe(); lbMode = mode;
+  $("#lbPrev").hidden = (mode === "credential");
+  $("#lbNext").hidden = (mode === "credential");
+  if (mode === "credential" && lbCredItem) {
+    lbImg.hidden = false;
+    lbDlg.removeAttribute("data-mode"); lbDlg.dataset.domain = lbCredItem.domKey || "wetlab";
+    lbImg.src = getMedia(lbCredItem.certKey); lbImg.alt = lbCredItem.certTitle || lbCredItem.title;
+    lbDom.textContent = "VERIFIED CREDENTIAL";
+    lbTitle.textContent = lbCredItem.certTitle || lbCredItem.title; lbTitle.hidden = false;
+    lbCap.textContent = lbCredItem.text || ""; lbCap.hidden = !lbCap.textContent;
+    lbMetaPills.replaceChildren(); lbMetaPills.hidden = true;
+    lbCount.textContent = "01 / 01"; lbStrip.hidden = true;
+    if (!lbDlg.open) lbDlg.showModal();
+    return;
+  }
   const list = mode === "wild" ? D.wildlifeGallery : (mode === "project" ? lbProjectData.slides : D.archive);
   if (!list.length) return;
   lbIdx = (idx + list.length) % list.length;
@@ -4503,6 +4621,10 @@ function buildCommands() {
   ];
   const pubEmail = getPublicEmail();
   if (pubEmail) items.unshift({ group: "Action", label: "Copy Email", keys: "email contact copy", run: () => copy(pubEmail, "Email copied") });
+  getActiveLinks().forEach(l => items.push({
+    group: "Profile", label: `Open ${l.label} Profile`, keys: `profile link external ${l.label} ${l.url}`,
+    run: () => window.open(l.url, "_blank", "noopener,noreferrer")
+  }));
   D.timeline.forEach(t => items.push({
     group: "Experience", label: t.title, keys: [t.date, t.domain, t.text].join(" "),
     run: () => { t.el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" }); flashEl(t.el); }
