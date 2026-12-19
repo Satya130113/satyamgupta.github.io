@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Satyam Gupta · Biotech Researcher · Bioinformatics Builder · Science Educator">
 <meta property="og:description" content="Mycology and anticancer compound research, genomics and AI tooling, and science outreach. Varanasi, India.">
-<meta property="og:image" content="assets/photo_6_2026-12-18_19-12-10.jpg"><!-- Update og:image to full https:// GitHub Pages URL after deploy -->
+<meta property="og:image" content="assets/photo_6_2026-12-18_19-12-10.webp"><!-- For WhatsApp/LinkedIn link previews, optionally set full URL: https://satya130113.github.io/satyamgupta.github.io/assets/photo_6_2026-12-18_19-12-10.webp -->
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -432,14 +432,21 @@ h1 { font-size: clamp(38px, 5.8vw, 66px); font-weight: 700; letter-spacing: -0.0
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.stat-val-row { display: flex; align-items: baseline; gap: 7px; flex-wrap: nowrap; white-space: nowrap; }
+.stat-val-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 .stat-val {
-  font: 700 clamp(20px, 2.2vw, 27px)/1.05 var(--fh);
+  font: 700 clamp(19px, 2.05vw, 25px)/1.05 var(--fh);
   letter-spacing: -0.03em;
   color: var(--ink);
   flex: none;
 }
-.stat-unit { font: 400 11.5px var(--fm); color: var(--mut); overflow: hidden; text-overflow: ellipsis; }
+.stat-unit {
+  font: 400 10.8px var(--fm);
+  letter-spacing: -0.01em;
+  color: var(--mut);
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
 .stat-sub { margin: 0; font-size: 13px; color: var(--mut); line-height: 1.45; }
 
 /* Spotlight Surface */
@@ -2347,7 +2354,7 @@ nav a[href="#wild"].on::after {
         <aside class="portrait-stage" aria-label="Portrait">
           <div class="p-frame hero-enter" id="pFrame">
             <div class="p-inner">
-              <img id="portraitImg" alt="Portrait of Satyam Gupta" fetchpriority="high" decoding="async">
+              <img id="portraitImg" alt="Portrait of Satyam Gupta" loading="eager" fetchpriority="high" decoding="async">
               <div class="p-vignette" aria-hidden="true"></div>
               <div class="p-fallback" aria-hidden="true">
                 <div class="p-fallback-geo">
@@ -2596,16 +2603,16 @@ const CV_DATA = {
 
   /* ---- Reassignable Media Registry (all 8 verified files in assets/) ---- */
   media: {
-    portrait: "assets/photo_6_2026-12-18_19-12-10.jpg",        // Hero Portrait ONLY
-    tp53Chart: "assets/photo_1_2026-12-18_19-12-10.jpg",       // TP53 and NOTCH1 in HNSCC
-    pythonPipeline: "assets/photo_2_2026-12-18_19-12-10.jpg",  // PubMed literature miner
-    oncoStager: "assets/photo_3_2026-12-18_19-12-10.jpg",      // OncoStager
-    molstar1tqn: "assets/photo_4_2026-12-18_19-12-10.jpg",     // Rosalind, All India Rank 211
-    chimeraTetramer: "assets/photo_5_2026-12-18_19-12-10.jpg", // Structural biology visualisation
-    labNotes: "assets/photo_7_2026-12-18_19-12-10.jpg",        // Cordyceps militaris workshop
-    wetLabBench: "assets/photo_8_2026-12-18_19-12-10.jpg",     // Oyster mushroom cultivation
+    portrait: "assets/photo_6_2026-12-18_19-12-10.webp",        // Hero Portrait ONLY
+    tp53Chart: "assets/photo_1_2026-12-18_19-12-10.webp",       // TP53 and NOTCH1 in HNSCC
+    pythonPipeline: "assets/photo_2_2026-12-18_19-12-10.webp",  // PubMed literature miner
+    oncoStager: "assets/photo_3_2026-12-18_19-12-10.webp",      // OncoStager
+    molstar1tqn: "assets/photo_4_2026-12-18_19-12-10.webp",     // Rosalind, All India Rank 211
+    chimeraTetramer: "assets/photo_5_2026-12-18_19-12-10.webp", // Structural biology visualisation
+    labNotes: "assets/photo_7_2026-12-18_19-12-10.webp",        // Cordyceps militaris workshop
+    wetLabBench: "assets/photo_8_2026-12-18_19-12-10.webp",     // Oyster mushroom cultivation
     /* ---- DIY Spectrophotometer Thumbnail (full 13-frame gallery in project entry) ---- */
-    spectroDashboard: "assets/spectro-prototype/photo_10_2026-12-19_00-07-46.jpg"
+    spectroDashboard: "assets/spectro-prototype/photo_10_2026-12-19_00-07-46.webp"
   },
 
   pillars: [
@@ -2651,19 +2658,19 @@ const CV_DATA = {
      approach:"Solving bioinformatics and computational biology problems on Rosalind.", tools:"Python", status:"All India Rank 211."},
     {cat:"Research & Wet-Lab", domain:"wetlab", theme:"spectro", date:"July 2026", subTag:"Bio-Instrumentation", imgKey:"spectroDashboard", hasSim:true,
      gallery:[
-       {src:"assets/spectro-prototype/photo_10_2026-12-19_00-07-46.jpg", label:"Live Dashboard & Rig"},
-       {src:"assets/spectro-prototype/photo_11_2026-12-19_00-07-46.jpg", label:"Physical Vertical-Tube Rig"},
-       {src:"assets/spectro-prototype/photo_7_2026-12-19_00-07-46.jpg",  label:"Benchtop Rig Setup"},
-       {src:"assets/spectro-prototype/photo_12_2026-12-19_00-07-46.jpg", label:"Post-Run Growth Curve"},
-       {src:"assets/spectro-prototype/photo_1_2026-12-19_00-07-46.jpg",  label:"CSV Event Logging"},
-       {src:"assets/spectro-prototype/photo_2_2026-12-19_00-07-46.jpg",  label:"Multi-Channel Telemetry"},
-       {src:"assets/spectro-prototype/photo_3_2026-12-19_00-07-46.jpg",  label:"Real-Time Monitor"},
-       {src:"assets/spectro-prototype/photo_5_2026-12-19_00-07-46.jpg",  label:"Early Sensor Trace"},
-       {src:"assets/spectro-prototype/photo_6_2026-12-19_00-07-46.jpg",  label:"Serial Acquisition Code"},
-       {src:"assets/spectro-prototype/photo_4_2026-12-19_00-07-46.jpg",  label:"Breadboard & Wiring"},
-       {src:"assets/spectro-prototype/photo_13_2026-12-19_00-07-46.jpg", label:"Layered Housing Build"},
-       {src:"assets/spectro-prototype/photo_14_2026-12-19_00-07-46.jpg", label:"Design Notes (Page 1)"},
-       {src:"assets/spectro-prototype/photo_15_2026-12-19_00-07-46.jpg", label:"Design Notes (Page 2)"}
+       {src:"assets/spectro-prototype/photo_10_2026-12-19_00-07-46.webp", label:"Live Dashboard & Rig"},
+       {src:"assets/spectro-prototype/photo_11_2026-12-19_00-07-46.webp", label:"Physical Vertical-Tube Rig"},
+       {src:"assets/spectro-prototype/photo_7_2026-12-19_00-07-46.webp",  label:"Benchtop Rig Setup"},
+       {src:"assets/spectro-prototype/photo_12_2026-12-19_00-07-46.webp", label:"Post-Run Growth Curve"},
+       {src:"assets/spectro-prototype/photo_1_2026-12-19_00-07-46.webp",  label:"CSV Event Logging"},
+       {src:"assets/spectro-prototype/photo_2_2026-12-19_00-07-46.webp",  label:"Multi-Channel Telemetry"},
+       {src:"assets/spectro-prototype/photo_3_2026-12-19_00-07-46.webp",  label:"Real-Time Monitor"},
+       {src:"assets/spectro-prototype/photo_5_2026-12-19_00-07-46.webp",  label:"Early Sensor Trace"},
+       {src:"assets/spectro-prototype/photo_6_2026-12-19_00-07-46.webp",  label:"Serial Acquisition Code"},
+       {src:"assets/spectro-prototype/photo_4_2026-12-19_00-07-46.webp",  label:"Breadboard & Wiring"},
+       {src:"assets/spectro-prototype/photo_13_2026-12-19_00-07-46.webp", label:"Layered Housing Build"},
+       {src:"assets/spectro-prototype/photo_14_2026-12-19_00-07-46.webp", label:"Design Notes (Page 1)"},
+       {src:"assets/spectro-prototype/photo_15_2026-12-19_00-07-46.webp", label:"Design Notes (Page 2)"}
      ],
      title:"DIY Miniature Bacteriology Spectrophotometer (Prototype)",
      summary:"Handmade vertical-tube optical density monitor with real-time OD600, temperature, and humidity logging plus lag-phase status detection.",
@@ -2752,25 +2759,25 @@ const CV_DATA = {
      Optional fields (`title`, `category`, `location`, `species`, `note`) are intentionally
      left blank unless provided; empty fields are hidden cleanly in the UI. */
   wildlifeGallery: [
-    {file:"assets/wildlifeshots/photo_13_2026-12-18_19-40-35.jpg", w:2560, h:1920, orient:"landscape", featured:true, pos:"center", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_6_2026-12-18_19-40-35.jpg", w:1356, h:2560, orient:"portrait", featured:true, pos:"center 30%", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_1_2026-12-18_19-40-35.jpg", w:1346, h:2560, orient:"portrait", featured:true, pos:"center 22%", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_3_2026-12-18_19-40-35.jpg", w:2560, h:1329, orient:"landscape", featured:true, pos:"center", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_2_2026-12-18_19-40-35.jpg", w:1067, h:2560, orient:"portrait", featured:true, pos:"center 28%", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_5_2026-12-18_19-40-35.jpg", w:2560, h:1291, orient:"landscape", featured:true, pos:"center", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_19_2026-12-18_19-40-35.jpg", w:1920, h:2560, orient:"portrait", featured:true, pos:"center", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_4_2026-12-18_19-40-35.jpg", w:2560, h:1241, orient:"landscape", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_7_2026-12-18_19-40-35.jpg", w:1391, h:2560, orient:"portrait", featured:false, pos:"center 30%", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_8_2026-12-18_19-40-35.jpg", w:1477, h:2560, orient:"portrait", featured:false, pos:"center 32%", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_9_2026-12-18_19-40-35.jpg", w:1404, h:2560, orient:"portrait", featured:false, pos:"center 32%", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_10_2026-12-18_19-40-35.jpg", w:2560, h:1400, orient:"landscape", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_11_2026-12-18_19-40-35.jpg", w:2560, h:1152, orient:"landscape", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_12_2026-12-18_19-40-35.jpg", w:720, h:1280, orient:"portrait", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_14_2026-12-18_19-40-35.jpg", w:720, h:1600, orient:"portrait", featured:false, pos:"center 38%", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_15_2026-12-18_19-40-35.jpg", w:720, h:1600, orient:"portrait", featured:false, pos:"center 45%", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_16_2026-12-18_19-40-35.jpg", w:720, h:1600, orient:"portrait", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_17_2026-12-18_19-40-35.jpg", w:720, h:1600, orient:"portrait", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""},
-    {file:"assets/wildlifeshots/photo_18_2026-12-18_19-40-35.jpg", w:720, h:1600, orient:"portrait", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""}
+    {file:"assets/wildlifeshots/photo_13_2026-12-18_19-40-35.webp", w:2560, h:1920, orient:"landscape", featured:true, pos:"center", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_6_2026-12-18_19-40-35.webp", w:1356, h:2560, orient:"portrait", featured:true, pos:"center 30%", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_1_2026-12-18_19-40-35.webp", w:1346, h:2560, orient:"portrait", featured:true, pos:"center 22%", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_3_2026-12-18_19-40-35.webp", w:2560, h:1329, orient:"landscape", featured:true, pos:"center", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_2_2026-12-18_19-40-35.webp", w:1067, h:2560, orient:"portrait", featured:true, pos:"center 28%", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_5_2026-12-18_19-40-35.webp", w:2560, h:1291, orient:"landscape", featured:true, pos:"center", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_19_2026-12-18_19-40-35.webp", w:1920, h:2560, orient:"portrait", featured:true, pos:"center", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_4_2026-12-18_19-40-35.webp", w:2560, h:1241, orient:"landscape", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_7_2026-12-18_19-40-35.webp", w:1391, h:2560, orient:"portrait", featured:false, pos:"center 30%", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_8_2026-12-18_19-40-35.webp", w:1477, h:2560, orient:"portrait", featured:false, pos:"center 32%", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_9_2026-12-18_19-40-35.webp", w:1404, h:2560, orient:"portrait", featured:false, pos:"center 32%", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_10_2026-12-18_19-40-35.webp", w:2560, h:1400, orient:"landscape", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_11_2026-12-18_19-40-35.webp", w:2560, h:1152, orient:"landscape", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_12_2026-12-18_19-40-35.webp", w:720, h:1280, orient:"portrait", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_14_2026-12-18_19-40-35.webp", w:720, h:1600, orient:"portrait", featured:false, pos:"center 38%", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_15_2026-12-18_19-40-35.webp", w:720, h:1600, orient:"portrait", featured:false, pos:"center 45%", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_16_2026-12-18_19-40-35.webp", w:720, h:1600, orient:"portrait", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_17_2026-12-18_19-40-35.webp", w:720, h:1600, orient:"portrait", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""},
+    {file:"assets/wildlifeshots/photo_18_2026-12-18_19-40-35.webp", w:720, h:1600, orient:"portrait", featured:false, pos:"center", title:"", category:"", location:"", species:"", note:""}
   ],
 
   /* ---- Virtual Satyam AvatarRig Config ---- */
